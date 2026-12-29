@@ -74,7 +74,7 @@ function renderHist(){
 }
 function calc(a,b,o){a=+a;b=+b;
   return o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?'Error':a/b}
-function show(){res.textContent=cur;expr.textContent=prev&&op?prev+' '+op:''}
+function show(){res.textContent=cur;if(prev&&op&&!fresh){const r=calc(prev,cur,op);expr.textContent=prev+' '+op+' '+cur+' = '+(typeof r==='number'?+r.toFixed(10):r)}else{expr.textContent=prev&&op?prev+' '+op:''}}
 function press(k){
   if(cur==='Error')cur='0';
   if(/\d/.test(k)){cur=(cur==='0'||fresh)?k:cur+k;fresh=false}
